@@ -23,23 +23,11 @@
   
   body {
     @apply font-sans;
-    cursor: none;
-  }
-  
-  @media (max-width: 1024px) {
-    body {
-      cursor: auto;
-    }
+    cursor: auto;
   }
   
   a, button, input, textarea, select {
-    cursor: none;
-  }
-  
-  @media (max-width: 1024px) {
-    a, button, input, textarea, select {
-      cursor: pointer;
-    }
+    cursor: pointer;
   }
 }
 

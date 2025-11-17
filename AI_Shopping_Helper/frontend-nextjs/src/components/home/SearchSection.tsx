@@ -222,7 +222,7 @@ export default function SearchSection() {
                 ) : (
                   <div
                     {...getRootProps()}
-                    className={`relative border-2 border-dashed rounded-3xl p-16 text-center cursor-pointer transition-all overflow-hidden ${
+                    className={`relative border-2 border-dashed rounded-3xl p-16 text-center cursor-default transition-all overflow-hidden ${
                       isDragActive
                         ? 'border-blue-500 bg-blue-500/10 scale-105'
                         : 'border-slate-700 hover:border-blue-400 hover:bg-slate-800/30'
@@ -232,16 +232,16 @@ export default function SearchSection() {
                     
                     {/* Samsung Galaxy AI-inspired Background Animation */}
                     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                      {/* Animated gradient orbs */}
+                      {/* Animated gradient orbs - optimized */}
                       <motion.div
                         className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl"
                         animate={{
-                          x: [-100, 100, -100],
-                          y: [-50, 50, -50],
-                          scale: [1, 1.2, 1],
+                          x: [-80, 80, -80],
+                          y: [-40, 40, -40],
+                          scale: [1, 1.1, 1],
                         }}
                         transition={{
-                          duration: 15,
+                          duration: 20,
                           repeat: Infinity,
                           ease: "easeInOut"
                         }}
@@ -250,12 +250,12 @@ export default function SearchSection() {
                       <motion.div
                         className="absolute w-80 h-80 rounded-full bg-gradient-to-r from-pink-500/20 to-purple-500/20 blur-3xl"
                         animate={{
-                          x: [100, -100, 100],
-                          y: [50, -50, 50],
-                          scale: [1.2, 1, 1.2],
+                          x: [80, -80, 80],
+                          y: [40, -40, 40],
+                          scale: [1.1, 1, 1.1],
                         }}
                         transition={{
-                          duration: 18,
+                          duration: 25,
                           repeat: Infinity,
                           ease: "easeInOut",
                           delay: 1
@@ -263,28 +263,27 @@ export default function SearchSection() {
                         style={{ bottom: '20%', right: '10%' }}
                       />
                       
-                      {/* Floating particles - Galaxy AI style */}
-                      {[...Array(12)].map((_, i) => (
+                      {/* Floating particles - optimized (6 instead of 12) */}
+                      {[...Array(6)].map((_, i) => (
                         <motion.div
                           key={i}
                           className="absolute w-2 h-2 rounded-full"
                           style={{
                             background: `linear-gradient(135deg, ${
-                              i % 3 === 0 ? '#3b82f6' : i % 3 === 1 ? '#8b5cf6' : '#ec4899'
+                              i % 2 === 0 ? '#3b82f6' : '#8b5cf6'
                             }, transparent)`,
-                            left: `${Math.random() * 100}%`,
-                            top: `${Math.random() * 100}%`,
+                            left: `${15 + i * 15}%`,
+                            top: `${20 + i * 12}%`,
                           }}
                           animate={{
-                            y: [-20, 20, -20],
-                            x: [-10, 10, -10],
-                            opacity: [0.2, 0.8, 0.2],
-                            scale: [1, 1.5, 1],
+                            y: [-15, 15, -15],
+                            opacity: [0.3, 0.7, 0.3],
+                            scale: [1, 1.3, 1],
                           }}
                           transition={{
-                            duration: 3 + Math.random() * 2,
+                            duration: 4,
                             repeat: Infinity,
-                            delay: i * 0.2,
+                            delay: i * 0.3,
                             ease: "easeInOut"
                           }}
                         />
@@ -346,23 +345,23 @@ export default function SearchSection() {
                         />
                       </div>
                       
-                      {/* AI Sparkles */}
-                      {[...Array(4)].map((_, i) => (
+                      {/* AI Sparkles - optimized (3 instead of 4) */}
+                      {[...Array(3)].map((_, i) => (
                         <motion.div
                           key={i}
                           className="absolute w-1 h-1 bg-blue-400 rounded-full"
                           style={{
-                            top: `${50 + Math.cos((i * Math.PI) / 2) * 50}%`,
-                            left: `${50 + Math.sin((i * Math.PI) / 2) * 50}%`,
+                            top: `${50 + Math.cos((i * Math.PI * 2) / 3) * 50}%`,
+                            left: `${50 + Math.sin((i * Math.PI * 2) / 3) * 50}%`,
                           }}
                           animate={{
-                            scale: [0, 1.5, 0],
-                            opacity: [0, 1, 0],
+                            scale: [0, 1.3, 0],
+                            opacity: [0, 0.9, 0],
                           }}
                           transition={{
-                            duration: 2,
+                            duration: 2.5,
                             repeat: Infinity,
-                            delay: i * 0.5,
+                            delay: i * 0.6,
                           }}
                         />
                       ))}

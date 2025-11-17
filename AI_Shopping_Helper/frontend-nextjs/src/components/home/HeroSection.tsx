@@ -7,33 +7,25 @@ import Link from 'next/link'
 export default function HeroSection() {
   return (
     <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden min-h-screen flex items-center">
-      {/* Animated Background Elements */}
+      {/* Animated Background Elements - Optimized (2 instead of 3) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 0],
-            opacity: [0.4, 0.6, 0.4]
+            scale: [1, 1.15, 1],
+            rotate: [0, 45, 0],
+            opacity: [0.35, 0.5, 0.35]
           }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear", repeatType: "loop" }}
           className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-gradient-to-br from-blue-600/40 to-purple-600/40 rounded-full blur-3xl"
         />
         <motion.div
           animate={{
-            scale: [1.2, 1, 1.2],
-            rotate: [90, 0, 90],
-            opacity: [0.6, 0.4, 0.6]
+            scale: [1.15, 1, 1.15],
+            rotate: [45, 0, 45],
+            opacity: [0.5, 0.35, 0.5]
           }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-pink-600/40 to-purple-600/40 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.3, 0.5, 0.3]
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-br from-cyan-600/30 to-blue-600/30 rounded-full blur-3xl"
+          transition={{ duration: 35, repeat: Infinity, ease: "linear", repeatType: "loop" }}
+          className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-gradient-to-br from-pink-600/40 via-purple-600/40 to-cyan-600/30 rounded-full blur-3xl"
         />
       </div>
 
@@ -202,74 +194,77 @@ export default function HeroSection() {
                 {/* Deep radial gradient background - single elegant layer */}
                 <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-slate-950/60" />
                 
-                {/* Main cosmic glow - ONE single elegant halo */}
+                {/* Main cosmic glow - optimized */}
                 <motion.div
                   animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.5, 0.7, 0.5],
+                    scale: [1, 1.15, 1],
+                    opacity: [0.5, 0.65, 0.5],
                   }}
                   transition={{
-                    duration: 8,
+                    duration: 10,
                     repeat: Infinity,
-                    ease: "easeInOut"
+                    ease: "easeInOut",
+                    repeatType: "loop"
                   }}
                   className="absolute w-[340px] h-[340px] rounded-full"
                   style={{
                     background: 'radial-gradient(circle, rgba(109, 40, 217, 0.35) 0%, rgba(139, 92, 246, 0.25) 30%, rgba(168, 85, 247, 0.15) 50%, transparent 70%)',
-                    filter: 'blur(50px)',
+                    filter: 'blur(30px)',
                   }}
                 />
 
-                {/* Subtle nebula swirl - minimal and non-distracting */}
+                {/* Subtle nebula swirl - optimized slower rotation */}
                 <motion.div
                   animate={{
                     rotate: 360,
                   }}
                   transition={{
-                    duration: 70,
+                    duration: 120,
                     repeat: Infinity,
-                    ease: "linear"
+                    ease: "linear",
+                    repeatType: "loop"
                   }}
                   className="absolute w-[380px] h-[380px] rounded-full opacity-15"
                   style={{
                     background: 'conic-gradient(from 0deg, transparent, rgba(139, 92, 246, 0.25), transparent 50%, rgba(236, 72, 153, 0.2), transparent)',
-                    filter: 'blur(35px)',
+                    filter: 'blur(25px)',
                   }}
                 />
 
-                {/* Fine starlight particles - realistic cosmic dust */}
-                {[...Array(25)].map((_, i) => (
+                {/* Fine starlight particles - optimized (4 instead of 8) */}
+                {[...Array(4)].map((_, i) => (
                   <motion.div
                     key={i}
                     className="absolute w-[2px] h-[2px] rounded-full"
                     style={{
-                      left: `${20 + Math.random() * 60}%`,
-                      top: `${20 + Math.random() * 60}%`,
-                      background: i % 3 === 0 ? 'rgba(255, 255, 255, 0.6)' : i % 3 === 1 ? 'rgba(168, 85, 247, 0.5)' : 'rgba(236, 72, 153, 0.5)',
+                      left: `${25 + i * 15}%`,
+                      top: `${30 + i * 10}%`,
+                      background: i % 2 === 0 ? 'rgba(255, 255, 255, 0.6)' : 'rgba(168, 85, 247, 0.5)',
                     }}
                     animate={{
-                      opacity: [0.2, 0.9, 0.2],
-                      scale: [0.8, 1.3, 0.8],
+                      opacity: [0.3, 0.8, 0.3],
+                      scale: [1, 1.4, 1],
                     }}
                     transition={{
-                      duration: 2.5 + Math.random() * 2,
+                      duration: 3,
                       repeat: Infinity,
-                      delay: Math.random() * 3,
-                      ease: "easeInOut"
+                      delay: i * 0.7,
+                      ease: "easeInOut",
+                      repeatType: "loop"
                     }}
                   />
                 ))}
 
-                {/* Minimal orbital rings - subtle galaxy rings */}
+                {/* Minimal orbital rings - optimized without willChange */}
                 <motion.div
-                  className="absolute w-[300px] h-[300px] rounded-full border border-purple-400/8"
+                  className="absolute w-[300px] h-[300px] rounded-full border border-purple-400/[0.7] z-20"
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+                  transition={{ duration: 100, repeat: Infinity, ease: "linear", repeatType: "loop" }}
                 />
                 <motion.div
-                  className="absolute w-[340px] h-[340px] rounded-full border border-indigo-400/6"
+                  className="absolute w-[340px] h-[340px] rounded-full border border-indigo-400/[0.7] z-20"
                   animate={{ rotate: -360 }}
-                  transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
+                  transition={{ duration: 120, repeat: Infinity, ease: "linear", repeatType: "loop" }}
                 />
 
                 {/* Connection Lines - thin minimal light rays with glow */}
@@ -330,13 +325,17 @@ export default function HeroSection() {
                   return (
                     <motion.div
                       key={index}
-                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
-                      initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
+                      className="absolute z-30"
+                      style={{
+                        left: '50%',
+                        top: '50%',
+                      }}
+                      initial={{ opacity: 0, scale: 0, x: -32, y: -32 }}
                       animate={{ 
                         opacity: 1, 
                         scale: 1,
-                        x: x,
-                        y: y,
+                        x: x - 32,
+                        y: y - 32,
                       }}
                       transition={{
                         delay: 0.5 + index * 0.12,
@@ -351,10 +350,11 @@ export default function HeroSection() {
                           y: [-5, 5, -5],
                         }}
                         transition={{
-                          duration: 4.5,
+                          duration: 6,
                           repeat: Infinity,
-                          delay: index * 0.6,
+                          delay: index * 0.8,
                           ease: "easeInOut",
+                          repeatType: "loop"
                         }}
                       >
                         <motion.div
@@ -378,6 +378,8 @@ export default function HeroSection() {
                               duration: 3.5,
                               repeat: Infinity,
                               delay: index * 0.4,
+                              ease: "easeInOut",
+                              repeatType: "loop"
                             }}
                           />
                           
@@ -403,37 +405,43 @@ export default function HeroSection() {
 
                 {/* Center AI Badge - Galaxy AI Style with soft light aura */}
                 <motion.div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
-                  initial={{ scale: 0, opacity: 0 }}
+                  className="absolute z-10"
+                  style={{
+                    left: '38%',
+                    top: '38%',
+                    transform: 'translate(-50%, -50%)'
+                  }}
+                  initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ 
                     scale: 1,
                     opacity: 1,
                   }}
                   transition={{
-                    delay: 0.3,
-                    duration: 1.1,
-                    ease: [0.22, 1, 0.36, 1]
+                    delay: 0.5,
+                    duration: 1.4,
+                    ease: [0.16, 1, 0.3, 1]
                   }}
                 >
-                  <div className="relative w-32 h-32 lg:w-32 lg:h-32 md:w-28 md:h-28 sm:w-24 sm:h-24">
+                  <div className="relative w-32 h-32">
                     {/* Glass lens effect - premium 3D */}
                     <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/8 to-transparent blur-sm" />
                     
-                    {/* Soft light aura around AI - enhanced glow */}
+                    {/* Soft light aura around AI - enhanced glow (optimized) */}
                     <motion.div
                       className="absolute inset-0 rounded-full"
                       style={{
                         background: 'radial-gradient(circle, rgba(168, 85, 247, 0.7) 0%, rgba(139, 92, 246, 0.5) 40%, transparent 70%)',
-                        filter: 'blur(32px)',
+                        filter: 'blur(24px)',
                       }}
                       animate={{
-                        scale: [1, 1.3, 1],
-                        opacity: [0.7, 1, 0.7],
+                        scale: [1, 1.15, 1],
+                        opacity: [0.7, 0.85, 0.7],
                       }}
                       transition={{
-                        duration: 5,
+                        duration: 4,
                         repeat: Infinity,
-                        ease: "easeInOut"
+                        ease: [0.4, 0, 0.6, 1],
+                        repeatType: "loop"
                       }}
                     />
                     
@@ -446,7 +454,7 @@ export default function HeroSection() {
                         opacity: 0.6
                       }}
                       animate={{ rotate: 360 }}
-                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                      transition={{ duration: 10, repeat: Infinity, ease: "linear", repeatType: "loop" }}
                     />
                     
                     {/* AI Badge with premium 3D depth */}
@@ -469,34 +477,34 @@ export default function HeroSection() {
                             "0 3px 12px rgba(0,0,0,0.6), 0 0 40px rgba(59, 130, 246, 1)",
                             "0 3px 12px rgba(0,0,0,0.6), 0 0 50px rgba(139, 92, 246, 1.2)",
                             "0 3px 12px rgba(0,0,0,0.6), 0 0 40px rgba(236, 72, 153, 1)",
-                            "0 3px 12px rgba(0,0,0,0.6), 0 0 50px rgba(59, 130, 246, 1.2)",
+                            "0 3px 12px rgba(0,0,0,0.6), 0 0 40px rgba(59, 130, 246, 1)",
                           ]
                         }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{ duration: 8, repeat: Infinity, ease: "linear", repeatType: "loop" }}
                       >
                         AI
                       </motion.div>
                     </div>
 
-                    {/* Enhanced pulse rings with glow */}
+                    {/* Enhanced pulse rings with glow (optimized) */}
                     <motion.div
                       className="absolute inset-0 rounded-full border-2 border-purple-400/40"
                       style={{
-                        boxShadow: '0 0 30px rgba(139, 92, 246, 0.8)'
+                        boxShadow: '0 0 30px rgba(139, 92, 246, 0.8)',
                       }}
-                      animate={{ scale: [1, 1.8], opacity: [0.7, 0] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
+                      animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: [0.4, 0, 0.2, 1], repeatType: "loop" }}
                     />
                     <motion.div
                       className="absolute inset-0 rounded-full border-2 border-blue-400/40"
                       style={{
-                        boxShadow: '0 0 30px rgba(59, 130, 246, 0.8)'
+                        boxShadow: '0 0 30px rgba(59, 130, 246, 0.8)',
                       }}
-                      animate={{ scale: [1, 1.8], opacity: [0.7, 0] }}
-                      transition={{ duration: 3, repeat: Infinity, delay: 1.5, ease: "easeOut" }}
+                      animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
+                      transition={{ duration: 3, repeat: Infinity, delay: 1.5, ease: [0.4, 0, 0.2, 1], repeatType: "loop" }}
                     />
                     
-                    {/* Micro star particles around orb */}
+                    {/* Micro star particles around orb (optimized) */}
                     {[...Array(8)].map((_, i) => (
                       <motion.div
                         key={i}
@@ -504,16 +512,18 @@ export default function HeroSection() {
                         style={{
                           top: `${50 + Math.cos((i * Math.PI) / 4) * 65}%`,
                           left: `${50 + Math.sin((i * Math.PI) / 4) * 65}%`,
-                          boxShadow: '0 0 10px rgba(59, 130, 246, 1), 0 0 20px rgba(139, 92, 246, 0.6)'
+                          boxShadow: '0 0 10px rgba(59, 130, 246, 1), 0 0 20px rgba(139, 92, 246, 0.6)',
                         }}
                         animate={{
-                          scale: [0, 1.8, 0],
-                          opacity: [0, 1, 0],
+                          scale: [0.8, 1.2, 0.8],
+                          opacity: [0.3, 0.8, 0.3],
                         }}
                         transition={{
                           duration: 3,
                           repeat: Infinity,
-                          delay: i * 0.35,
+                          delay: i * 0.375,
+                          ease: [0.4, 0, 0.6, 1],
+                          repeatType: "loop"
                         }}
                       />
                     ))}

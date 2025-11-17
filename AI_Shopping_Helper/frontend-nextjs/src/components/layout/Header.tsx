@@ -21,7 +21,7 @@ export default function Header() {
   const navItems = [
     { href: '/', label: 'Home' },
     { href: '/search', label: 'Search' },
-    { href: '/visual-search', label: 'Visual Search' },
+    { href: '/search?mode=image', label: 'Visual Search' },
     { href: '/about', label: 'About' },
   ]
 
@@ -30,10 +30,10 @@ export default function Header() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 glass shadow-lg transition-all duration-500 ${
         isScrolled
-          ? 'glass shadow-2xl py-3'
-          : 'bg-transparent py-6'
+          ? 'py-3'
+          : 'py-6 bg-slate-950/40'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

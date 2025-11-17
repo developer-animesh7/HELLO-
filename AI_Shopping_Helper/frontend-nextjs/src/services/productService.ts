@@ -46,6 +46,29 @@ export async function searchProducts(
 }
 
 /**
+ * Semantic search using preprocessing engine (multilingual)
+ * Uses the advanced 11-stage pipeline with intfloat/e5-base-v2 embeddings
+ */
+export async function semanticSearch(
+  query: string,
+  top_k: number = 20,
+  include_metadata: boolean = true
+): Promise<SearchResponse> {
+  const response = await api.post('/api/semantic-search', {
+    query,
+    top_k,
+    include_metadata,
+  })
+  
+  return {
+    results: response.data.products || [],
+    total: response.data.count || 0,
+    query: response.data.query_info?.original_query || query,
+    search_time: response.data.metrics?.total_latency_ms || 0,  // Use backend preprocessing time (accurate)
+  }
+}
+
+/**
  * Visual search using image with CLIP
  */
 export async function visualSearch(
