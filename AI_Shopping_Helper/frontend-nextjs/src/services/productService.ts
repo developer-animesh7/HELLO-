@@ -29,6 +29,41 @@ export interface VisualSearchResponse {
   search_time: number
 }
 
+export interface DetectedObject {
+  class: string
+  confidence: number
+  bbox: [number, number, number, number] // [x1, y1, x2, y2]
+}
+
+export interface ObjectDetectionResponse {
+  status: string
+  total_objects: number
+  objects: DetectedObject[]
+  processing_time_ms: number
+  model: string
+  device: string
+}
+
+export interface YoloStatus {
+  model: string
+  device: string
+  classes: number
+  optimization: string
+  is_loaded: boolean
+}
+
+export interface VisualSearchWithBboxResponse {
+  product_ids: number[]
+  similarity_scores: number[]
+  total_results: number
+  performance: {
+    total_ms: number
+    crop_ms?: number
+    embedding_ms: number
+    search_ms: number
+  }
+}
+
 /**
  * Text search for products
  */
@@ -119,5 +154,82 @@ export async function getTrendingProducts(limit: number = 10): Promise<Product[]
  */
 export async function getCategories(): Promise<string[]> {
   const response = await api.get('/api/categories')
+  return response.data
+}
+
+/**
+ * Detect objects in an image using YOLOv8
+ */
+export async function detectObjects(
+  imageFile: File,
+  confidenceThreshold: number = 0.15,
+  maxDetections: number = 50
+): Promise<ObjectDetectionResponse> {
+  const formData = new FormData()
+  formData.append('file', imageFile)
+
+  const response = await api.post(
+    `/api/visual/detect-objects?confidence=${confidenceThreshold}&max_detections=${maxDetections}`,
+    formData,
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }
+  )
+  
+  return response.data
+}
+
+/**
+ * Visual search with optional bounding box (YOLOv8 + CLIP + FAISS)
+ * Returns product IDs and similarity scores
+ */
+export async function visualSearchWithBbox(
+  imageFile: File,
+  bbox?: [number, number, number, number],
+  category?: string,
+  topK: number = 500
+): Promise<VisualSearchWithBboxResponse> {
+  const formData = new FormData()
+  formData.append('file', imageFile)  // Changed from 'image' to 'file'
+  
+  if (bbox) {
+    formData.append('bbox', JSON.stringify(bbox))
+  }
+  
+  if (category) {
+    formData.append('category', category)
+  }
+  
+  formData.append('top_k', topK.toString())
+
+  const response = await api.post('/api/visual/visual-search', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  })
+  
+  return response.data
+}
+
+/**
+ * Get YOLOv8 model status
+ */
+export async function getYoloStatus(): Promise<YoloStatus> {
+  const response = await api.get('/api/visual/yolo-status')
+  return response.data
+}
+
+/**
+ * Get products by IDs (for converting visual search results to full products)
+ */
+export async function getProductsByIds(productIds: number[]): Promise<Product[]> {
+  if (productIds.length === 0) return []
+  
+  const response = await api.post('/api/products/batch', {
+    product_ids: productIds
+  })
+  
   return response.data
 }

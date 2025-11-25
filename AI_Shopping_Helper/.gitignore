@@ -1,0 +1,123 @@
+# Virtual Environment# Git ignore file for AI Shopping Helper
+
+venv/
+
+env/# Python
+
+ENV/__pycache__/
+
+.venv*.py[cod]
+
+*$py.class
+
+# Python cache*.so
+
+__pycache__/.Python
+
+*.py[cod]build/
+
+*$py.classdevelop-eggs/
+
+*.sodist/
+
+.Pythondownloads/
+
+eggs/
+
+# Build artifacts.eggs/
+
+build/lib/
+
+dist/lib64/
+
+*.egg-info/parts/
+
+.eggs/sdist/
+
+var/
+
+# IDEswheels/
+
+.vscode/*.egg-info/
+
+.idea/.installed.cfg
+
+*.swp*.egg
+
+*.swo
+
+*~# Virtual Environment
+
+venv/
+
+# Environment variablesenv/
+
+.envENV/
+
+.env.local
+
+# Environment Variables
+
+# Database.env
+
+*.db
+
+*.sqlite3# Database
+
+*.db
+
+# Node.js (frontend)*.sqlite3
+
+node_modules/
+
+.next/# Logs
+
+.nuxt/*.log
+
+out/logs/
+
+
+
+# Logs# IDE
+
+*.log.vscode/
+
+logs/.idea/
+
+*.swp
+
+# OS files*.swo
+
+.DS_Store
+
+Thumbs.db# OS
+
+.DS_Store
+Thumbs.db
+
+# Chrome Driver
+chromedriver*
+
+# Temporary files
+tmp/
+temp/
+
+# Image uploads
+uploads/
+
+# Cache
+.cache/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation builds
+docs/_build/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Node modules (if any)
+node_modules/

@@ -1,0 +1,204 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "product_name": "Red Cotton Casual Shirt for Men",
+      "category": "Shirt",
+      "description": "Premium red cotton shirt with button-down collar, full sleeves, perfect for casual wear. Soft breathable fabric with regular fit.",
+      "brand": "Roadster",
+      "price": 499,
+      "product_url": "https://www.flipkart.com/roadster-red-shirt",
+      "image_url": "https://picsum.photos/id/1015/512/512.jpg"
+    },
+    {
+      "id": 2,
+      "product_name": "Men's Maroon Cotton Shirt",
+      "category": "Shirt",
+      "description": "Solid maroon casual shirt for men with spread collar and patch pocket. Comfortable cotton blend fabric ideal for everyday wear.",
+      "brand": "Peter England",
+      "price": 799,
+      "product_url": "https://www.myntra.com/peter-england-maroon-shirt",
+      "image_url": "https://picsum.photos/id/1016/512/512.jpg"
+    },
+    {
+      "id": 3,
+      "product_name": "Blue Denim Casual Shirt",
+      "category": "Shirt",
+      "description": "Classic blue denim shirt with long sleeves, button closure, and two chest pockets. Versatile casual wear for all seasons.",
+      "brand": "Wrangler",
+      "price": 1299,
+      "product_url": "https://www.amazon.in/wrangler-denim-shirt",
+      "image_url": "https://picsum.photos/id/1020/512/512.jpg"
+    },
+    {
+      "id": 4,
+      "product_name": "White Formal Shirt for Men",
+      "category": "Shirt",
+      "description": "Crisp white formal shirt with slim fit design, perfect for office and formal occasions. Premium cotton fabric with wrinkle-free finish.",
+      "brand": "Van Heusen",
+      "price": 1499,
+      "product_url": "https://www.flipkart.com/van-heusen-white-shirt",
+      "image_url": "https://picsum.photos/id/1025/512/512.jpg"
+    },
+    {
+      "id": 5,
+      "product_name": "Red Checked Casual Shirt",
+      "category": "Shirt",
+      "description": "Stylish red and white checked casual shirt with button-down collar. Soft cotton material with comfortable regular fit for casual outings.",
+      "brand": "U.S. Polo Assn.",
+      "price": 899,
+      "product_url": "https://www.myntra.com/uspolo-checked-shirt",
+      "image_url": "https://picsum.photos/id/1027/512/512.jpg"
+    },
+    {
+      "id": 6,
+      "product_name": "Black Cotton T-Shirt",
+      "category": "TShirt",
+      "description": "Basic solid black cotton crew neck t-shirt. Regular fit with short sleeves, ideal for casual everyday wear. Premium quality fabric.",
+      "brand": "Nike",
+      "price": 699,
+      "product_url": "https://www.amazon.in/nike-black-tshirt",
+      "image_url": "https://picsum.photos/id/1035/512/512.jpg"
+    },
+    {
+      "id": 7,
+      "product_name": "Red Polo T-Shirt",
+      "category": "TShirt",
+      "description": "Casual red polo t-shirt with collar and button placket. Made from soft cotton blend, perfect for smart casual looks.",
+      "brand": "Roadster",
+      "price": 549,
+      "product_url": "https://www.flipkart.com/roadster-red-polo",
+      "image_url": "https://picsum.photos/id/1038/512/512.jpg"
+    },
+    {
+      "id": 8,
+      "product_name": "Navy Blue Linen Shirt",
+      "category": "Shirt",
+      "description": "Premium navy blue linen shirt with full sleeves and button closure. Lightweight and breathable, perfect for summer.",
+      "brand": "Fabindia",
+      "price": 1799,
+      "product_url": "https://www.fabindia.com/navy-linen-shirt",
+      "image_url": "https://picsum.photos/id/1043/512/512.jpg"
+    },
+    {
+      "id": 9,
+      "product_name": "Red Printed Cotton Shirt",
+      "category": "Shirt",
+      "description": "Trendy red shirt with abstract print design. Comfortable cotton fabric with spread collar and full sleeves.",
+      "brand": "Jack & Jones",
+      "price": 1199,
+      "product_url": "https://www.myntra.com/jack-jones-red-printed",
+      "image_url": "https://picsum.photos/id/1047/512/512.jpg"
+    },
+    {
+      "id": 10,
+      "product_name": "Red Cotton Henley T-Shirt",
+      "category": "TShirt",
+      "description": "Casual red henley t-shirt with button placket and short sleeves. Soft cotton fabric perfect for relaxed everyday style.",
+      "brand": "Puma",
+      "price": 799,
+      "product_url": "https://www.amazon.in/puma-red-henley",
+      "image_url": "https://picsum.photos/id/1050/512/512.jpg"
+    },
+    {
+      "id": 101,
+      "product_name": "5G AMOLED Smartphone 128GB",
+      "category": "Smartphone",
+      "description": "6.5 inch 120Hz AMOLED display, 5G chipset, 128GB storage, 50MP triple camera, 5000mAh fast charge.",
+      "brand": "MotoEdge",
+      "price": 24999,
+      "product_url": "https://example.com/motoedge-5g",
+      "image_url": "https://picsum.photos/id/1060/512/512.jpg"
+    },
+    {
+      "id": 102,
+      "product_name": "Flagship 200MP Camera Phone",
+      "category": "Smartphone",
+      "description": "Premium glass design, 200MP main sensor, OIS, 12GB RAM, 256GB UFS 4.0, 120W charging.",
+      "brand": "PixelMax",
+      "price": 59999,
+      "product_url": "https://example.com/pixelmax-200mp",
+      "image_url": "https://picsum.photos/id/1062/512/512.jpg"
+    },
+    {
+      "id": 103,
+      "product_name": "Slim Ultrabook 14-inch",
+      "category": "Laptop",
+      "description": "14 inch IPS, Intel Core i7, 16GB RAM, 1TB SSD, backlit keyboard, 1.2kg lightweight aluminium body.",
+      "brand": "LiteBook",
+      "price": 72999,
+      "product_url": "https://example.com/litebook-14",
+      "image_url": "https://picsum.photos/id/1068/512/512.jpg"
+    },
+    {
+      "id": 104,
+      "product_name": "Gaming Laptop RTX 4060",
+      "category": "Laptop",
+      "description": "15.6 inch 165Hz display, Ryzen 7 CPU, 16GB DDR5, RTX 4060 GPU, dual fan cooling, 1TB NVMe.",
+      "brand": "GameForge",
+      "price": 99999,
+      "product_url": "https://example.com/gameforge-4060",
+      "image_url": "https://picsum.photos/id/1074/512/512.jpg"
+    },
+    {
+      "id": 105,
+      "product_name": "Stainless Steel Smartwatch",
+      "category": "Watch",
+      "description": "AMOLED always-on display, heart rate, SpO2, GPS, Bluetooth calling, 7-day battery.",
+      "brand": "TimePlus",
+      "price": 8999,
+      "product_url": "https://example.com/timeplus-smartwatch",
+      "image_url": "https://picsum.photos/id/1084/512/512.jpg"
+    },
+    {
+      "id": 106,
+      "product_name": "Premium Leather Strap Watch",
+      "category": "Watch",
+      "description": "Analog chronograph, sapphire crystal, 10ATM water resistance, genuine leather strap.",
+      "brand": "ChronoElite",
+      "price": 12999,
+      "product_url": "https://example.com/chronoelite-leather",
+      "image_url": "https://picsum.photos/id/1080/512/512.jpg"
+    },
+    {
+      "id": 107,
+      "product_name": "Gold Plated Pendant Necklace",
+      "category": "Jewelry",
+      "description": "Minimalist round pendant necklace, 18K gold plated, anti-tarnish finish, gift box packaging.",
+      "brand": "EleganceCraft",
+      "price": 1599,
+      "product_url": "https://example.com/gold-pendant-necklace",
+      "image_url": "https://picsum.photos/id/1081/512/512.jpg"
+    },
+    {
+      "id": 108,
+      "product_name": "Sterling Silver Hoop Earrings",
+      "category": "Jewelry",
+      "description": "925 sterling silver medium hoop earrings, hypoallergenic, polished finish.",
+      "brand": "PureSilver",
+      "price": 1299,
+      "product_url": "https://example.com/silver-hoop-earrings",
+      "image_url": "https://picsum.photos/id/1082/512/512.jpg"
+    },
+    {
+      "id": 109,
+      "product_name": "Fitness Tracker Smartband",
+      "category": "Watch",
+      "description": "1.47 inch AMOLED, heart rate, sleep tracking, VO2 max, 5ATM waterproof, magnetic charger.",
+      "brand": "FitPulse",
+      "price": 3499,
+      "product_url": "https://example.com/fitpulse-band",
+      "image_url": "https://picsum.photos/id/1083/512/512.jpg"
+    },
+    {
+      "id": 110,
+      "product_name": "Convertible 2-in-1 Touch Laptop",
+      "category": "Laptop",
+      "description": "13.5 inch touch display, 360 hinge, Intel Core i5, 8GB RAM, 512GB SSD, active stylus support.",
+      "brand": "FlexiNote",
+      "price": 58999,
+      "product_url": "https://example.com/flexinote-2in1",
+      "image_url": "https://picsum.photos/id/1085/512/512.jpg"
+    }
+  ]
+}

@@ -7,7 +7,16 @@ import { useSearchParams } from 'next/navigation'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Link from 'next/link'
-import { semanticSearch, Product } from '@/services/productService'
+import {
+  semanticSearch,
+  visualSearch,
+  visualSearchWithBbox,
+  detectObjects,
+  type Product,
+  type DetectedObject,
+  getProductsByIds,
+} from '@/services/productService'
+import EnhancedObjectSelector from '@/components/visual-search/EnhancedObjectSelector'
 
 const categoryHints = [
   'Smartphone', 'Laptop', 'Headphones', 'Watch', 'Camera',
@@ -20,6 +29,7 @@ export default function SearchPage() {
   const [searchMode, setSearchMode] = useState<'text' | 'image'>(modeParam === 'image' ? 'image' : 'text')
   const [searchQuery, setSearchQuery] = useState('')
   const [uploadedImage, setUploadedImage] = useState<string | null>(null)
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null)
   const [categoryHint, setCategoryHint] = useState('')
   const [showCategoryHint, setShowCategoryHint] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -27,6 +37,9 @@ export default function SearchPage() {
   const [searchResults, setSearchResults] = useState<Product[]>([])
   const [searchTime, setSearchTime] = useState(0)
   const [error, setError] = useState<string | null>(null)
+  const [isDetecting, setIsDetecting] = useState(false)
+  const [detectedObjects, setDetectedObjects] = useState<DetectedObject[]>([])
+  const [showObjectSelector, setShowObjectSelector] = useState(false)
 
   useEffect(() => {
     setIsVisible(true)
@@ -56,6 +69,109 @@ export default function SearchPage() {
     }
   }
 
+  const handleImageSearch = async () => {
+    if (!uploadedFile) {
+      setError('Please upload an image first')
+      return
+    }
+    
+    setIsSearching(true)
+    setError(null)
+    
+    try {
+      const response = await visualSearch(uploadedFile, categoryHint || undefined, 20)
+      
+      setSearchResults(response.results)
+      setSearchTime(response.search_time)
+      
+      if (response.results.length === 0) {
+        setError('No similar products found. Try a different image or category.')
+      }
+    } catch (err: any) {
+      console.error('Visual search error:', err)
+      const errorMsg = err.response?.data?.detail || err.response?.data?.error || 'Failed to search. Please ensure the backend server is running.'
+      setError(errorMsg)
+    } finally {
+      setIsSearching(false)
+    }
+  }
+
+  const handleDetectObjects = async () => {
+    if (!uploadedFile) {
+      setError('Please upload an image first')
+      return
+    }
+
+    setIsDetecting(true)
+    setError(null)
+
+    try {
+      const response = await detectObjects(uploadedFile, 0.15, 25)
+
+      if (!response.objects || response.objects.length === 0) {
+        setDetectedObjects([])
+        setShowObjectSelector(true)
+        setError('No objects detected. You can still try manual crop.')
+        return
+      }
+
+      const objectsWithIds: DetectedObject[] = response.objects.map((obj, index) => ({
+        ...obj,
+        // @ts-ignore - backend type already matches, we just ensure id exists for UI
+        id: index + 1,
+      })) as any
+
+      setDetectedObjects(objectsWithIds)
+      setShowObjectSelector(true)
+    } catch (err: any) {
+      console.error('Object detection error:', err)
+      const errorMsg = err.response?.data?.detail || err.response?.data?.error || 'Failed to detect objects in the image.'
+      setError(errorMsg)
+    } finally {
+      setIsDetecting(false)
+    }
+  }
+
+  // Auto-detect objects as soon as an image is uploaded
+  useEffect(() => {
+    if (uploadedFile) {
+      setShowObjectSelector(true)
+      handleDetectObjects()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uploadedFile])
+
+  const handleObjectSelected = async (obj: DetectedObject) => {
+    if (!uploadedFile) return
+
+    setShowObjectSelector(false)
+    setIsSearching(true)
+    setError(null)
+
+    try {
+      const response = await visualSearchWithBbox(uploadedFile, obj.bbox, categoryHint || undefined, 50)
+
+      if (!response.product_ids || response.product_ids.length === 0) {
+        setSearchResults([])
+        setSearchTime(response.performance?.total_ms || 0)
+        setError('Object detected, but no similar products found. Index might not be built yet.')
+        return
+      }
+
+      // Fetch full product details for display
+      const products = await getProductsByIds(response.product_ids.slice(0, 24))
+      setSearchResults(products)
+      setSearchTime(response.performance?.total_ms || 0)
+    } catch (err: any) {
+      console.error('Visual search with bbox error:', err)
+      const errorMsg = err.response?.data?.detail || err.response?.data?.error || 'Failed to run visual search for the selected object.'
+      setError(errorMsg)
+    } finally {
+      setIsSearching(false)
+    }
+  }
+
+
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       handleTextSearch()
@@ -68,6 +184,7 @@ export default function SearchPage() {
     onDrop: (acceptedFiles) => {
       if (acceptedFiles.length > 0) {
         const file = acceptedFiles[0]
+        setUploadedFile(file)
         const reader = new FileReader()
         reader.onload = () => setUploadedImage(reader.result as string)
         reader.readAsDataURL(file)
@@ -280,8 +397,12 @@ export default function SearchPage() {
               <div>
                 {uploadedImage ? (
                   <div className="space-y-6">
-                    <div className="relative rounded-2xl overflow-hidden border border-slate-700/50">
-                      <img src={uploadedImage} alt="Uploaded" className="w-full h-80 object-cover" />
+                    <div className="relative rounded-2xl overflow-hidden border border-slate-700/50 bg-slate-900 flex items-center justify-center">
+                      <img
+                        src={uploadedImage}
+                        alt="Uploaded"
+                        className="max-h-80 w-auto object-contain"
+                      />
                       <button
                         onClick={() => {
                           setUploadedImage(null)
@@ -293,12 +414,22 @@ export default function SearchPage() {
                         <FiX className="w-5 h-5" />
                       </button>
                       <div className="absolute bottom-4 left-4 bg-slate-900/90 px-4 py-2 rounded-lg border border-blue-500/30 flex items-center gap-2">
-                        <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
-                        <span className="text-sm text-blue-300 font-medium">AI Analyzing...</span>
+                        {(isDetecting || isSearching) ? (
+                          <>
+                            <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
+                            <span className="text-sm text-blue-300 font-medium">
+                              {isDetecting ? 'Detecting objects...' : 'Searching similar products...'}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-sm text-blue-300 font-medium">Image ready. Tap Detect Objects.</span>
+                        )}
                       </div>
                     </div>
                     
                     <div className="space-y-4">
+                      {/* Manual detect button removed - auto-detect runs on upload */}
+
                       <button
                         onClick={() => setShowCategoryHint(!showCategoryHint)}
                         className="flex items-center gap-2 text-base text-blue-400 hover:text-blue-300 transition-colors font-medium"
@@ -328,8 +459,21 @@ export default function SearchPage() {
                       )}
                     </div>
 
-                    <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-5 rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all w-full text-lg">
-                      Find Similar Products {categoryHint && `in ${categoryHint}`}
+                    <button 
+                      onClick={handleImageSearch}
+                      disabled={isSearching || !uploadedFile}
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-5 rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all w-full text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    >
+                      {isSearching ? (
+                        <>
+                          <FiLoader className="w-5 h-5 animate-spin" />
+                          AI Analyzing...
+                        </>
+                      ) : (
+                        <>
+                          Find Similar Products {categoryHint && `in ${categoryHint}`}
+                        </>
+                      )}
                     </button>
                   </div>
                 ) : (
@@ -358,10 +502,85 @@ export default function SearchPage() {
               </div>
             )}
           </div>
+
+          {/* Error Message */}
+          {error && (
+            <div className="mt-8 p-6 bg-red-500/10 border-2 border-red-500/50 rounded-xl">
+              <p className="text-red-400 text-center font-medium">⚠️ {error}</p>
+            </div>
+          )}
+
+          {/* Search Results */}
+          {searchResults.length > 0 && (
+            <div className="mt-12">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-white">
+                  Found {searchResults.length} Products
+                </h2>
+                {searchTime > 0 && (
+                  <p className="text-slate-400">
+                    in {searchTime.toFixed(0)}ms
+                  </p>
+                )}
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {searchResults.map((product) => (
+                  <div
+                    key={product.id}
+                    className="glass-card p-4 hover:scale-105 transition-transform"
+                  >
+                    <div className="aspect-square bg-slate-800 rounded-lg mb-4 overflow-hidden">
+                      <img
+                        src={product.image_url}
+                        alt={product.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          // Prevent error loop; then set remote placeholder
+                          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                          // @ts-ignore
+                          e.currentTarget.onerror = null
+                          e.currentTarget.src = 'https://via.placeholder.com/400x400?text=No+Image'
+                        }}
+                      />
+                    </div>
+                    <h3 className="font-semibold text-white mb-2 line-clamp-2">
+                      {product.name}
+                    </h3>
+                    <p className="text-slate-400 text-sm mb-3 line-clamp-2">
+                      {product.description}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl font-bold text-blue-400">
+                        {product.currency} {product.price}
+                      </span>
+                      <a
+                        href={product.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm transition-colors"
+                      >
+                        View
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </main>
 
       <Footer />
+
+      {showObjectSelector && uploadedImage && (
+        <EnhancedObjectSelector
+          imageUrl={uploadedImage}
+          detectedObjects={detectedObjects}
+          onObjectSelect={handleObjectSelected}
+          onCancel={() => setShowObjectSelector(false)}
+        />
+      )}
     </div>
   )
 }
